@@ -1,0 +1,56 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Wumpus World</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 48% 40%,#366c86,#182e50 60%,#0c1632);min-height:100vh;color:#fff7da;font: bold 16px Trebuchet MS,sans-serif}body:before,body:after{content:'';position:fixed;inset:0;z-index:-2;background:#101b39;clip-path:polygon(0 0,35% 0,24% 5%,21% 18%,19% 6%,12% 10%,8% 38%,6% 20%,0 43%,0 100%,100% 100%,100% 35%,94% 14%,90% 28%,87% 8%,80% 5%,77% 15%,74% 4%,64% 0,100% 0,100% 100%,0 100%)}body:after{background:#0b142d;clip-path:polygon(0 65%,7% 79%,13% 75%,23% 95%,55% 100%,78% 95%,91% 76%,95% 81%,100% 60%,100% 100%,0 100%)}
+main{width:min(920px,95%);margin:auto;padding:4vh 0}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:9px}header{margin-bottom:24px}h1{margin:0 auto 0 0;font:1000 clamp(24px,4.6vw,52px)/.95 Arial,sans-serif;letter-spacing:-2px;transform:rotate(-3deg);color:#ffcc47;-webkit-text-stroke:1px #6d371c;text-shadow:0 3px #d87926,0 6px #091731}h1 span{color:#fff6d5}header svg{width:12%}button{font:inherit;cursor:pointer;color:#152949;background:#fff1c9;border:3px solid #101e39;border-radius:15px;box-shadow:inset 0 -5px #0002,inset 0 3px #fff6,0 3px #101e39;padding:12px 8px 16px;touch-action:manipulation}button:hover{filter:brightness(1.1)}button:active{transform:translateY(3px)}header button{background:#34557c;color:white;padding:10px 14px 14px}section{display:grid;grid-template-columns:1.32fr 1fr;gap:4%;align-items:center}#map{display:grid;grid-template-rows:repeat(4,1fr);grid-template-columns:repeat(4,1fr);gap:1.6%;aspect-ratio:1;padding:3%;background:#101c36;border:4px solid #08152d;border-radius:7%;box-shadow:0 0 0 5px #526784,0 10px 0 5px #0a142e,0 20px 40px #08122c77}.tile{position:relative;min-width:0;min-height:0;padding:0;border:0;border-radius:18%;background:radial-gradient(circle at 14% 21%,#ffffff18 2%,transparent 3%),radial-gradient(circle at 80% 72%,#18284a44 3%,transparent 4%),linear-gradient(#496692,#334a75);box-shadow:inset 0 4px #ffffff25,inset 0 -7px #192e54;color:#7894bc;font:1000 clamp(24px,4vw,46px) Arial;text-shadow:0 3px #20385c}.safe{background:#287f82;color:#90f9cd;box-shadow:inset 0 4px #68cfba,inset 0 -7px #16505f}.seen{background:#e5bc80;box-shadow:inset 0 4px #ffedb2,inset 0 -7px #a86a49;color:#9d6d43;text-shadow:none}.here{background:#ffdc77;outline:3px solid #fff6ae}.tile svg{position:absolute;width:84%!important;left:8%;top:4%;animation:bob 2s ease-in-out infinite}.tile small,.tile i{position:absolute;bottom:5%;right:4%;font:bold clamp(12px,2vw,20px) Arial;color:white;background:#182746;border-radius:10px;padding:1px 4px;text-shadow:none}.tile i{right:auto;left:4%;font-size:13px}@keyframes bob{50%{transform:translateY(-4%)}}
+aside,dialog{background:#fff0c8;color:#382942;padding:6%;border:4px solid #131d36;border-radius:28px;box-shadow:inset 0 5px #fffbe9,inset 0 -8px #dfa65f,0 7px #0e1933}aside .row{text-align:center;font-size:21px}b{display:block;font-size:12px;letter-spacing:1.5px;color:#85533a;margin-bottom:4px}h2{font-size:23px;margin:16px 0 5px}#info{background:#ffdfa0;border-radius:15px;padding:13px;margin:15px 0;line-height:1.35;min-height:110px}#sense{color:#71401d;font-size:18px;margin-bottom:5px}nav{margin:10px 0}nav button{flex:1;font-size:14px;padding-inline:2px;background:#96d6fb}nav strong{display:block;font-size:26px}nav button:nth-child(2){background:#6ee1b1}nav+nav button{background:#ffca52}nav+nav button:nth-child(2){background:#ff9876}nav+nav button:last-child{background:#c8b2ff}footer{text-align:center;margin:26px 0 0;color:#c3d9ef;font-size:14px}dialog{width:min(430px,94%);padding:26px;line-height:1.5}dialog::backdrop{background:#06132bbb}dialog button{width:100%;background:#7ce2ba}.gem{position:fixed;bottom:0;width:16%;left:0;z-index:-1;filter:drop-shadow(0 0 20px #42dfec66)}.flip{left:auto;right:0;transform:scaleX(-1)}
+@media(max-width:700px){main{width:min(94%,430px);padding:12px 0}section{display:block}header{gap:4px;margin-bottom:15px}header button{font-size:12px;padding:8px}h1{max-width:145px;letter-spacing:-1px}#map{width:92%;margin:auto}aside{margin-top:24px;padding:12px 16px 16px}aside .row{font-size:17px}#info{min-height:0;font-size:14px;margin:8px 0;padding:8px}#sense{font-size:15px}nav strong{display:inline;font-size:18px}nav button{padding:8px 0 12px;font-size:13px}h2{font-size:17px;margin:8px 0 0}footer{margin:14px 0}}
+</style>
+<main><header><div id=logo style="width:12%"></div><h1>WUMPUS <span>WORLD</span></h1><button onclick="help()">? Guide</button><button onclick="reset()" aria-label="Restart game">↻</button></header>
+<section><div id=map></div><aside><div class=row id=stats></div><h2 id=mission></h2><div id=info aria-live=polite><div id=sense></div><div id=msg></div></div>
+<nav><button onclick="act('l')"><strong>↶</strong> Left</button><button onclick="act('f')"><strong>↑</strong> Forward</button><button onclick="act('r')"><strong>↷</strong> Right</button></nav>
+<nav><button onclick="act('g')"><strong>💰</strong> Grab</button><button onclick="act('s')"><strong>🏹</strong> Shoot</button><button onclick="act('c')"><strong>🪜</strong> Climb</button></nav></aside></section>
+<footer>✓ Safe &nbsp; • &nbsp; ? Unknown &nbsp; • &nbsp; Tap a neighboring room to move</footer></main>
+<dialog id=pop><div id=copy></div><button onclick="pop.close()">Got it</button></dialog>
+<script>
+const art=s=>'<svg style="width:100%" viewBox="0 0 100 100" stroke="#171934" stroke-width="4" stroke-linejoin="round">'+s+'</svg>'
+const monster=art('<path fill="#ffdf95" d="M27 42Q2 36 9 7L33 27M73 42Q98 36 91 7L67 27"/><path fill="#b778eb" d="M7 75Q3 22 39 21L34 10L52 17L66 9L63 21Q95 22 93 75L82 71Q80 96 50 92Q20 96 18 71Z"/><g fill="white"><circle cx="35" cy="44" r="13"/><circle cx="65" cy="44" r="13"/></g><circle cx="39" cy="46" r="5"/><circle cx="61" cy="46" r="5"/><path fill="#422449" d="M23 61Q50 69 77 61Q51 103 23 61Z"/><path fill="white" stroke-width="2" d="M29 63L37 76L42 65M58 65L63 76L71 63"/>')
+logo.innerHTML=monster
+const bot=art('<path stroke-width="7" d="M50 28V12M34 75L27 89M66 75L73 89M31 62L13 73M69 62L87 73"/><circle fill="#ff6855" cx="50" cy="10" r="7"/><rect fill="#ff923b" x="28" y="53" width="44" height="29" rx="10"/><rect fill="#fff9dc" x="10" y="21" width="80" height="43" rx="18"/><rect fill="#19334b" x="19" y="29" width="62" height="28" rx="13"/><path stroke="#64fff4" stroke-linecap="round" stroke-width="7" d="M35 39v7M65 39v7"/><path stroke="white" fill="none" stroke-width="2" d="M44 46q6 7 12 0"/>')
+for(let c of ['gem','gem flip'])document.body.insertAdjacentHTML('beforeend','<div class="'+c+'">'+art('<path fill="#338acf" d="M15 100L3 22L17 4L35 22L39 100M30 100L51 47L71 41L72 63L51 100"/><path fill="#65f2ef" stroke="none" d="M5 23L17 8L23 24L24 88M36 94L52 49L69 44L59 58"/><path fill="#182947" d="M0 78L33 88L52 82L92 100H0"/>')+'</div>')
+let p,d,score,gold,arrow,alive,seen,end
+const delta=[1,4,-1,-4],pit=[2,10,15],near=(a,b)=>b>=0&&b<16&&Math.abs(a%4-b%4)+Math.abs((a>>2)-(b>>2))===1,N=a=>delta.map(v=>a+v).filter(b=>near(a,b)),wind=a=>N(a).some(b=>pit.includes(b)),smell=a=>alive&&near(a,8)
+function reset(){p=d=score=0;gold=end=false;arrow=alive=true;seen=new Set([0]);draw('No breeze or stench. Both neighboring rooms are safe.')}
+function draw(note){
+let free=new Set(seen),clear=new Set(seen)
+for(let a of seen)for(let b of N(a)){if(!wind(a))free.add(b);if(!smell(a))clear.add(b)}
+map.innerHTML=''
+for(let j=0;j<16;j++){
+let a=j^12,t=document.createElement('button'),v=seen.has(a),safe=free.has(a)&&(clear.has(a)||!alive)
+t.className='tile '+(a===p?'seen here':v?'seen':safe?'safe':'')
+t.title='Room '+(a%4+1)+','+((a>>2)+1)
+t.innerHTML=end&&pit.includes(a)?'🕳️':end&&a===8&&alive?monster:a===p?bot+'<small>'+['➜','⬆','⬅','⬇'][d]+'</small>':(end||v)&&a===9&&!gold?'💰':a===0?'🪜':v?'·':safe?'✓':'?'
+if(v&&!pit.includes(a)&&!(a===8&&alive)){let hints=(wind(a)?'💨':'')+(smell(a)?'🤢':'')+(a===9&&!gold?'✨':'');if(hints)t.innerHTML+='<i>'+hints+'</i>'}
+t.onclick=()=>{if(end)return;if(!near(p,a)){msg.textContent='Choose a room directly above, below, left or right.';return}let k=delta.indexOf(a-p);score-=Math.min((k-d+4)%4,(d-k+4)%4);d=k;act('f')}
+map.append(t)}
+stats.innerHTML='<div><b>SCORE</b>'+score+'</div><div><b>ROOM</b>('+(p%4+1)+', '+((p>>2)+1)+')</div><div><b>ARROWS</b>'+Number(arrow)+'</div>'
+mission.textContent=end?'Expedition over':gold?p?'Return to (1, 1)':'Climb out with the gold!':p===9?'Grab the gold!':'Find the gold and escape'
+sense.textContent=end?'Final score '+score:([wind(p)&&'💨 Breeze',smell(p)&&'🤢 Stench',p===9&&!gold&&'✨ Glitter'].filter(Boolean).join(' · ')||'All clear')+'  ·  '+['East','North','West','South'][d]
+msg.textContent=note
+if(end)msg.innerHTML+=' <button onclick="reset()">Play again</button>'
+}
+function act(k){
+if(end)return
+let n=''
+score--
+if(k==='l')d=(d+1)%4
+if(k==='r')d=(d+3)%4
+if(k==='f'){let q=p+delta[d];if(!near(p,q))n='Bump! A cave wall blocks your way.';else{p=q;seen.add(p);if(pit.includes(p)||alive&&p===8){end=true;score-=1000;n=p===8?'The Wumpus caught you!':'You fell into a pit!'}}}
+if(k==='g'){if(p===9&&!gold){gold=true;n='Gold secured! Follow your trail back.'}else n='No gold here.'}
+if(k==='s'){if(!arrow)n='Your quiver is empty.';else{score-=10;arrow=false;n='The arrow missed.';for(let a=p;near(a,a+delta[d]);){a+=delta[d];if(a===8&&alive){alive=false;n='Scream! The Wumpus is gone.'}}}}
+if(k==='c'){if(p)n='The ladder is at (1, 1).';else{end=true;if(gold)score+=1000;n=gold?'🏆 You escaped with the gold!':'You left without the gold.'}}
+draw(n||(p===9&&!gold?'Glitter! Press Grab to collect the gold.':(wind(p)?'A pit is nearby. ':'')+(smell(p)?'The Wumpus is nearby.':'')||'Every neighboring room is safe.'))
+}
+function help(){copy.innerHTML='<h2>How to play</h2>Grab the gold and climb out at (1, 1). Tap a neighboring tile to turn and walk automatically. The little arrow shows your facing direction.<p>💨 Breeze means a pit is next door.<br>🤢 Stench means the Wumpus is next door.<br>✨ Glitter means gold is here.</p>Clues only apply across shared edges. Green checks mark proven safe rooms. Sand marks your trail. Shoot once in a straight line to defeat the Wumpus.<p>Use ← → to turn, ↑ to advance, G to grab, S to shoot and C to climb.</p>Each action costs 1 point, including automatic turns. Firing costs 10 extra. Escape with gold earns 1,000. Death costs 1,000.<p></p>';pop.showModal()}
+onkeydown=e=>{let k=({arrowup:'f',arrowleft:'l',arrowright:'r',g:'g',s:'s',c:'c'})[e.key.toLowerCase()];if(k&&!pop.open){e.preventDefault();act(k)}}
+reset()
+</script>
