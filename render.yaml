@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: wumpusworld
+    runtime: static
+    buildCommand: mkdir -p dist && cp wumpus.html dist/index.html
+    staticPublishPath: ./dist
